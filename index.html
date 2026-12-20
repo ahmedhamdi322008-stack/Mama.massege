@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى أمي ❤️</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Tahoma, sans-serif;
+  background:linear-gradient(145deg,#2b1930,#663c55,#bd8295);
+  color:white;
+  overflow:hidden;
+  text-align:center;
+}
+.card {
+  width:88%;
+  max-width:390px;
+  padding:35px 23px;
+  background:#ffffff16;
+  border:1px solid #ffffff45;
+  border-radius:25px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 15px 50px #0005;
+  position:relative;
+  z-index:2;
+}
+.heart { font-size:55px; animation:beat 1.2s infinite; }
+h1 { color:#ffd9e7; }
+p { line-height:2; font-size:17px; }
+button {
+  border:0;
+  border-radius:30px;
+  padding:14px 30px;
+  background:#ffcfdf;
+  color:#713b56;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+}
+#message { display:none; margin-top:22px; }
+.floating {
+  position:absolute;
+  bottom:-30px;
+  animation:up 7s linear infinite;
+  opacity:.7;
+}
+@keyframes beat {
+  50% { transform:scale(1.2); }
+}
+@keyframes up {
+  to { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="heart">❤️</div>
+  <h1>إلى أجمل أم في الدنيا</h1>
+  <p>في كلام كتير جوايا يمكن مش بقوله دايمًا...</p>
+  <button onclick="showMessage()">افتحي رسالتك يا ماما ❤️</button>
+
+  <div id="message">
+    <p>
+      ماما، مهما كبرت هفضل محتاج وجودك ودعواتك.
+      ❤️<br>
+      يمكن ساعات مقصر في التعبير، ويمكن مش بقولك بحبك كفاية،
+      بس والله وجودك في حياتي نعمة كبيرة.<br>
+      ربنا يخليكي ليا، ويديكي الصحة وراحة البال،
+      ويقدرني أعوضك عن كل تعب تعبتيه عشاني.<br>
+      <b>بحبك يا أمي، وربنا ما يحرمني منك أبدًا ❤️</b>
+    </p>
+    <h2>ابنك أحمد ❤️</h2>
+  </div>
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display="block";
+}
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="floating";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDelay=Math.random()*7+"s";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
